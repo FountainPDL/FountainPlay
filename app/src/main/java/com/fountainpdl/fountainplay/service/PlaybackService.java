@@ -365,12 +365,12 @@ public class PlaybackService extends Service implements PlayQueue.Listener, Audi
             .setActions(actions)
             .setState(state, getCurrentPosition(), playing ? speed : 0f, SystemClock.elapsedRealtime())
             .addCustomAction(ACTION_REPEAT, "Repeat", repeatIcon())
-            .addCustomAction(ACTION_FAVOURITE, "Like", favourite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border);
+            .addCustomAction(ACTION_FAVOURITE, "Like", favourite ? R.drawable.ic_notif_heart : R.drawable.ic_notif_heart_outline);
         session.setPlaybackState(b.build());
     }
 
     private int repeatIcon() {
-        return PlayQueue.get().getRepeatMode() == PlayQueue.REPEAT_ONE ? R.drawable.ic_repeat_one : R.drawable.ic_repeat;
+        return PlayQueue.get().getRepeatMode() == PlayQueue.REPEAT_ONE ? R.drawable.ic_notif_repeat_one : R.drawable.ic_notif_repeat;
     }
 
     private PendingIntent actionIntent(String action, int code) {
@@ -400,10 +400,10 @@ public class PlaybackService extends Service implements PlayQueue.Listener, Audi
             .setShowWhen(false)
             .setOngoing(playing)
             .addAction(repeatIcon(), repeatOn ? "Repeat on" : "Repeat", actionIntent(ACTION_REPEAT, 1))
-            .addAction(R.drawable.ic_skip_previous, "Previous", actionIntent(ACTION_PREVIOUS, 2))
-            .addAction(playing ? R.drawable.ic_pause : R.drawable.ic_play, playing ? "Pause" : "Play", actionIntent(ACTION_PLAY_PAUSE, 3))
-            .addAction(R.drawable.ic_skip_next, "Next", actionIntent(ACTION_NEXT, 4))
-            .addAction(favourite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border, favourite ? "Liked" : "Like", actionIntent(ACTION_FAVOURITE, 5))
+            .addAction(R.drawable.ic_notif_previous, "Previous", actionIntent(ACTION_PREVIOUS, 2))
+            .addAction(playing ? R.drawable.ic_notif_pause : R.drawable.ic_notif_play, playing ? "Pause" : "Play", actionIntent(ACTION_PLAY_PAUSE, 3))
+            .addAction(R.drawable.ic_notif_next, "Next", actionIntent(ACTION_NEXT, 4))
+            .addAction(favourite ? R.drawable.ic_notif_heart : R.drawable.ic_notif_heart_outline, favourite ? "Liked" : "Like", actionIntent(ACTION_FAVOURITE, 5))
             .setStyle(new androidx.media.app.NotificationCompat.MediaStyle()
                 .setMediaSession(session.getSessionToken())
                 .setShowActionsInCompactView(1, 2, 3));
